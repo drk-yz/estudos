@@ -1,0 +1,179 @@
+class Produto {
+    constructor(codigo, nome, preco, estoque, vendidos){
+        this.codigo = codigo;
+        this.nome = nome;
+        this.preco = preco;
+        this.estoque = estoque;
+        this.vendidos = 0;
+    }
+
+    faturamentoAcumulado = 0
+
+    mostrarDados(){
+        console.log(`Código: ${this.codigo}`)
+        console.log(`Nome: ${this.nome}`)
+        console.log(`Preço: ${this.preco}`)
+        console.log(`Estoque ${this.estoque}`)
+        console.log(`Vendidos: ${this.vendidos}`)
+    }
+
+    calcularValorEstoque(){
+        let valor = this.preco * this.estoque
+        console.log(valor)
+        return valor
+    }
+
+    aplicarDesconto(percentual) {
+        if(percentual > 0 && percentual <= 50){
+            this.preco = this.preco - (this.preco * percentual / 100)
+            console.log(`Preco atualizado: ${this.preco.toFixed(2)}`)
+            return true
+        }
+        console.log("Percentual não valido")
+        return false
+    }
+
+    vender(quantidade){
+        if(quantidade > 0 && quantidade < this.estoque){
+            this.estoque = this.estoque - quantidade
+            this.vendidos = this.vendidos + quantidade
+            this.faturamentoAcumulado = this.faturamentoAcumulado + (quantidade * this.preco)
+            console.log("Produto vendido")
+            return true
+        }
+        console.log("Venda não valida")
+        return false
+    }
+
+    reporEstoque(quantidade){
+        if(quantidade > 0){
+            this.estoque = this.estoque + quantidade
+            console.log("Estoque reposto")
+            return true
+        }
+        console.log("Reposição não válida")
+        return false
+    }
+
+    calcularFaturamento(){
+        console.log(`Faturamento acumulado: ${this.faturamentoAcumulado}`)
+        return this.faturamentoAcumulado
+    }
+}
+
+
+// LOJAAA 
+const loja = {
+    nome:"MP Variedades",
+    produtos: [],
+
+    addProdutos(codigo, nome, preco, estoque){
+        console.log(`Produto adicionado`)
+        this.produtos.push(new Produto(codigo, nome, preco, estoque))
+    },
+
+    listarProdutos(){
+        this.produtos.map(e => {
+            console.log(e)
+            return e
+        })
+    },
+
+    buscarProduto(codigo){
+        const produtoEncontrado = this.produtos.find(e => e.codigo === codigo)
+        if(produtoEncontrado){
+            console.log(produtoEncontrado)
+            return true
+        }
+        console.log("Produto não encontrado")
+        return false
+    },
+    
+    calcularValorTotalEstoque(){
+        let total = 0
+        let valor = this.produtos.map(e => {
+            let p = e.estoque * e.preco
+            total = total + p
+        })
+        console.log(total)
+        return total
+    },
+
+    calcularFaturamentoTotal(){
+        let total = 0
+        let valor = this.produtos.map(e => {
+            let p = e.vendidos * e.preco
+            total = total + p
+        })
+        console.log(total)
+        return total
+    },
+    
+    // extraaa
+    buscarPorNome(nome){
+        const produtoEncontrado = this.produtos.find(e => e.nome === nome)
+        if(produtoEncontrado){
+            console.log(produtoEncontrado)
+            return true
+        }
+        console.log("Produto não encontrado")
+        return false
+    },
+
+    listarEstoqueBaixo(limite){
+        let filtrados = this.produtos.filter(e => e.estoque < limite)
+        console.log(filtrados)
+        return filtrados
+    },
+
+    calcularMediaPrecos(){
+        if(this.produtos.length === 0) return 0
+        let soma = 0
+        this.produtos.map(e => {
+            soma = soma + e.preco
+        })
+        let media = soma / this.produtos.length
+        console.log(media)
+        return media
+    },
+
+    gerarRelatorioFinal(){
+        let totalEstoque = 0
+        this.produtos.map(e => {
+            totalEstoque = totalEstoque + (e.estoque * e.preco)
+        })
+
+        let faturamentoTotal = 0
+        this.produtos.map(e => {
+            faturamentoTotal = faturamentoTotal + (e.vendidos * e.preco)
+        })
+
+        console.log(`Quantidade de produtos cadastrados: ${this.produtos.length}`)
+        console.log(`Valor total em estoque: ${totalEstoque}`)
+        console.log(`Faturamento acumulado: ${faturamentoTotal}`)
+    }
+}
+
+// Adicionar produtos
+loja.addProdutos(1, "Carregador", 22, 10)
+loja.addProdutos(2, "Fone de ouvido", 10, 40)
+loja.addProdutos(3, "Capa de celular", 15, 20)
+loja.addProdutos(4, "Mouse", 30, 10)
+loja.addProdutos(5, "Teclado", 50, 15)
+
+
+// testes
+loja.listarProdutos()
+loja.buscarProduto(2)
+loja.calcularValorTotalEstoque()
+loja.produtos[1].aplicarDesconto(15)
+loja.produtos[1].aplicarDesconto(55)
+loja.produtos[2].vender(3)
+loja.produtos[2].vender(30)
+loja.calcularFaturamentoTotal()
+
+// teste extras
+loja.buscarPorNome("Carregador")
+loja.listarEstoqueBaixo(15)
+loja.calcularMediaPrecos()
+loja.gerarRelatorioFinal()

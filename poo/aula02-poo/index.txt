@@ -1,0 +1,132 @@
+// classe equipamento
+class Equipamento {
+    constructor(patrimonio, nome, categoria, estado, responsavel) {
+        this.patrimonio = patrimonio;
+        this.nome = nome;
+        this.categoria = categoria;
+        this.estado = "Disponivel";
+        this.responsavel = "Nenhum";
+    }
+
+    mostrarDados() {
+        console.log(`ID: ${this.patrimonio}`)
+        console.log(`Nome: ${this.nome}`)
+        console.log(`Categoria: ${this.categoria}`)
+        console.log(`Estado: ${this.estado}`)
+        console.log(`Responsável: ${this.responsavel}`)
+    }
+    
+
+    emprestar(nomeResponsavel){
+        if(nomeResponsavel !== "" && this.estado === "Disponivel"){
+            this.estado = "Emprestado"
+            this.responsavel = nomeResponsavel
+            console.log(`Equipamento emprestado | Responsável: ${this.responsavel}`)
+            return true
+        }
+        console.log("Emprestimo não realizado")
+        return false
+    }
+
+    devolver(){
+        if(this.estado === "Emprestado"){
+            this.estado = "Disponivel"
+            console.log(this.responsavel + " devolveu o equipamento.")
+            this.responsavel = "Nenhum"
+            return true
+        }
+        console.log("Devolução não realizada")
+        return false
+    }
+
+    consultarSituacao(){
+        console.log(`Situação: ${this.estado}`)
+    }
+}
+
+// instancias
+const e1 = new Equipamento("TI-001", "Notebook Dell", "Notebook")
+const e2 = new Equipamento("TI-002", "Projetor Epson", "Projetor")
+const e3 = new Equipamento("TI-003", "Computador Lenovo", "Computador")
+const e4 = new Equipamento("TI-004", "Notebook Acer", "Notebook")
+const e5 = new Equipamento("TI-005", "Monitor LG", "Monitor")
+
+// sala
+const sala = {
+    nome: "Laboratório de Informática",
+    responsavel: "Antonio",
+    equipamentos: [e1,e2,e3,e4,e5],
+
+    mostrarIndentificacao(){
+        console.log(`${this.nome} | Responsavel: ${this.responsavel}`)
+    },
+
+    listarEquipamentos(){
+        console.log(this.equipamentos)
+    },
+
+    buscarPorPatrimonio(patrimonio) {
+        const equipamentoEncontrado = this.equipamentos.find(e => e.patrimonio === patrimonio)
+
+        if (equipamentoEncontrado) {
+            console.log(equipamentoEncontrado)
+        } else {
+            console.log("Nenhum equipamento encontrado")
+        }
+    },
+
+
+    //extraa
+    contarDisponiveis(){
+        const disponiveis = this.equipamentos.filter(e => e.estado !== "Emprestado")
+        console.log(`Há ${disponiveis.length} equipamentos disponiveis`)
+        return disponiveis.length
+    },
+
+    contarEmprestados(){
+        const emprestados = this.equipamentos.filter(e => e.estado === "Emprestado")
+        console.log(`Há ${emprestados.length} equipamentos emprestados`)
+        return emprestados.length
+    },
+    
+    consultarPorCategoria(categoria){
+        const categ = this.equipamentos.filter(e => e.categoria === categoria)
+        console.log(categ)
+    },
+    
+    resumoFinal(){
+        let disponiveis = this.contarDisponiveis()
+        let emprestados = this.contarEmprestados()
+        let total = this.equipamentos.length
+        console.log(`Total: ${total} | Disponiveis: ${disponiveis} | Emprestados: ${emprestados}`)
+    }
+
+}
+
+// testes
+/* 1 */ sala.mostrarIndentificacao()
+
+/* 2 */ sala.listarEquipamentos()
+
+/* 3 */ sala.buscarPorPatrimonio("TI-003")
+
+/* 4 */ sala.buscarPorPatrimonio("TI-006")
+
+/* 5 */ e1.emprestar("Antonio")
+
+/* 6 */ e1.emprestar("Antonio")
+
+/* 7 */ e1.devolver()
+
+/* 8 */ e1.devolver()
+
+
+// EXTRAAA
+sala.contarDisponiveis()
+
+sala.contarEmprestados()
+
+sala.consultarPorCategoria("Notebook")
+
+sala.resumoFinal()
+

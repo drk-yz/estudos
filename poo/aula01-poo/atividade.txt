@@ -1,0 +1,63 @@
+const veiculo = {
+    marca: "Peugeot",
+    modelo: "208",
+    ano: 2020,
+    velocidade: 90,
+
+    acelerar(){
+        this.velocidade = this.velocidade + 10
+    },
+
+    frear(){
+        this.velocidade = this.velocidade - 10
+    },
+
+    dados(){
+        console.log(`
+        marca: ${this.marca},
+        modelo: ${this.modelo},
+        ano: ${this.ano},
+        velocidade: ${this.velocidade}
+        `)
+    }
+}
+
+const veiculo2 = {
+    marca: "Chevrolet",
+    modelo: "Camaro",
+    ano: 2023,
+    velocidade: 110,
+
+    acelerar(){
+        this.velocidade = this.velocidade + 10
+    },
+
+    frear(){
+        this.velocidade = this.velocidade - 10
+    },
+
+    dados(){
+        console.log(`
+        marca: ${this.marca},
+        modelo: ${this.modelo},
+        ano: ${this.ano},
+        velocidade: ${this.velocidade}
+        `)
+    }
+}
+
+
+// dados inicias aq
+veiculo.dados()
+
+// acelerar e mostrar
+veiculo.acelerar()
+veiculo.acelerar()
+veiculo.dados()
+
+// freiar e mostrar
+veiculo.frear()
+veiculo.dados()
+
+veiculo2.dados()
+

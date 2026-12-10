@@ -1,0 +1,96 @@
+class Aluno {
+    constructor(nome, matricula, curso){
+        this.nome = nome,
+        this.matricula = matricula,
+        this.curso = curso
+    }
+
+    mostrarDados(){
+        console.log(`Nome: ${this.nome}`)
+        console.log(`Matricula: ${this.matricula}`)
+        console.log(`Curso: ${this.curso}`)
+    }
+}
+
+class Equipamento {
+    constructor(patrimonio, nome, categoria){
+        this.patrimonio = patrimonio,
+        this.nome = nome,
+        this.categoria = categoria,
+        this.disponivel = "Disponível"
+    }
+
+    mostrarDados(){
+        console.log(`Id: ${this.patrimonio}`)
+        console.log(`Nome: ${this.nome}`)
+        console.log(`Categoria: ${this.categoria}`)
+        console.log(`Status: ${this.disponivel}`)
+    }    
+}
+
+class Emprestimo {
+    constructor(numero, aluno){
+        this.numero = numero,
+        this.aluno = aluno,
+        this.equipamento = []        
+    }
+
+    adicionarEquipamento(equipamento){
+       if(equipamento.disponivel === "Disponível"){
+            this.equipamento.push(equipamento)
+            equipamento.disponivel = "Emprestado"
+            return true
+        }
+        console.log("Equipamento já emprestado\n")
+        return false
+    }    
+
+    devolverEquipamento(equipamento) {
+        let indice = this.equipamento.indexOf(equipamento)
+        if (indice !== -1) {
+            this.equipamento.splice(indice, 1)
+            equipamento.disponivel = "Disponível"
+            console.log("Equipamento devolvido com sucesso\n")
+            return true
+        }
+
+        console.log("Esse equipamento não pertence a este empréstimo.\n")
+        return false
+    }
+
+    mostrarResumo(){
+        console.log(`Número: ${this.numero}`)
+        console.log(this.aluno)
+        for(const equipamento of this.equipamento){
+            console.log(equipamento)
+        }
+    }
+}
+
+// criando instancias
+let aluno1 = new Aluno("Derick", 12301, "Desenvolvimento de Sistemas")
+let aluno2 = new Aluno("Euller", 12302, "Full-Stack")
+let aluno3 = new Aluno("Gustavo", 12303, "Redes")
+
+let equipamento1 = new Equipamento(1, "Notebook Dell", "Notebook")
+let equipamento2 = new Equipamento(2, "Projetor Epson", "Projetor")
+let equipamento3 = new Equipamento(3, "Teclado Hp", "Perifericos")
+
+let emprestimo1 = new Emprestimo(1, aluno1)
+let emprestimo2 = new Emprestimo(2, aluno2)
+
+emprestimo1.adicionarEquipamento(equipamento1)
+emprestimo2.adicionarEquipamento(equipamento1)
+
+let emprestimos = []
+emprestimos.push(emprestimo1)
+emprestimos.push(emprestimo2)
+
+for(const emprestimo of emprestimos){
+    emprestimo.mostrarResumo()
+    console.log(`Número de equipamentos emprestados: ${emprestimo.equipamento.length}\n`)
+}
+
+emprestimo1.devolverEquipamento(equipamento1)
+
+

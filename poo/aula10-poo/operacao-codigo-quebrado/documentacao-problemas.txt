@@ -1,0 +1,37 @@
+Relatorio de erros e correções
+
+1. No arquivo Instrutor.js:
+    - No constructor, era adicionado o salario base direto no atributo privado, tirei a # pra ele passar pelo set.
+    - Na mesma parte do constructor, o que era atribuido ao salarioBase era o nome
+    - O set salarioBase nao tinha nenhum return, então adicionei
+    - O método calcularPagamento() adicionava mais 100 ao salario base, o que não faz sentido
+    - No mostrar dados, retornava valores errados e formatados de forma diferente, e no pagamento, o calcular era chamado com nenhuma casa após a virgula
+        -- Coloquei console.logs ao invés do return  
+
+2. No arquivo InstrutorIntegral.js:
+    - O import chamava o arquivo de forma errada, com instrutor.js ao invés de Instrutor.js 
+    - No calcularPagamento(), não tinha return fazia uma subtração do salario pela gratificação
+    - No mostrarDados(), alterei basicamente a mesma coisa do outro arquivo
+   °°°° - Como não tinha verificação pra saber se a gratificação é um valor númerico.
+
+3. No arquivo InstrutorHorista.js:
+    - No constructor os novos atributos estavam trocados na hora de atribuir os valores
+    - No calcularPagamento(), era somado varios numero que não deveriam ter a relação direta da forma que estava, salario base + horas aulas + valor hora. Então alterei e coloquei o calcularPagamento() para apenas multiplicar o horasAula com o valorHora
+    - Mudei a mesma coisa dos outros arquivos no mostrarDados() basicamente
+
+4. No arquivo InstrutorEspecialista.js:
+    - No import, estava InstrutorBase onde era apenas Instrutor
+    - No constructor, o super estava passando informações no lugar errado, trocando matricula com nome, então alterei a ordem que vinha no super
+    - O método calcularPagamento estava multiplicando os valores salarioBase com o bonusProjeto, onde deveria apenas somar, então mudei isso
+    - No mostrarDados(), mesmo problema e solução dos outros arquivos.
+    
+
+5. No arquivo SuporteTecnico.js:
+    - O calcularPagamento() estava calculando de forma errada, salarioBase + quantidadeAtendimentos + valorPorAtendimento, deveria ser salarioBase + (quantidadeAtendimentos * valorPorAtendimento)
+    - Mesma coisa dos outros arquivos no mostrarDados()
+
+6. No arquivo Index.js:
+    - Folha de pagamento não somava continuamente
+    - folhaPagamento não tinha nenhum uso, coloquei console.log
+    - O ultimo console.log tava todo errado, coloquei varios referenciando as partes certas
+    

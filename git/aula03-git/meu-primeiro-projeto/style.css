@@ -1,0 +1,52 @@
+/* Configurações gerais da página */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f2f5;
+    text-align: center;
+}
+/* Cabeçalho */
+header {
+    background-color: #2563eb;
+    color: white;
+    padding: 40px;
+}
+/* Área principal do conteúdo */
+main {
+    background-color: white;
+    margin: 30px auto;
+    padding: 30px;
+    width: 80%;
+    max-width: 600px;
+    border-radius: 10px;
+}
+/* Botão */
+button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+/* Aparência do botão quando o mouse passa sobre ele */
+button:hover {
+    background-color: #1e40af;
+}
+/* Rodapé */
+footer {
+    background-color: #222;
+    color: white;
+    padding: 15px;
+}
+/* Ajustes para telas pequenas, como celulares */
+@media (max-width: 600px) {
+    header {
+        padding: 25px 12px;
+    }
+    main {
+        width: 85%;
+        padding: 20px 10px;
+    }
+}

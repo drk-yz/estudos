@@ -1,0 +1,79 @@
+class Equipamento {
+    constructor(patrimonio, nome, fabricante, estado){
+        this.patrimonio = patrimonio,
+        this.nome = nome,
+        this.fabricante = fabricante,
+        this.estado = estado
+    }
+
+    mostrarDados(){
+        console.log("Id: " + this.patrimonio)
+        console.log("Nome: " + this.nome)
+        console.log("Fabricante: " + this.fabricante)
+        console.log("Estado: " + this.estado)
+    }
+}
+
+class Notebook extends Equipamento {
+    constructor(patrimonio, nome, fabricante, estado, memoriaRAM, armazenamento){
+        super(patrimonio, nome, fabricante, estado),
+        this.memoriaRAM = memoriaRAM,
+        this.armazenamento = armazenamento
+    }
+
+    mostrarDados(){
+        super.mostrarDados()
+        console.log("Memoria RAM: " + this.memoriaRAM + "gb")
+        console.log("Armazenamento: " + this.armazenamento + "gb")
+    }
+}
+
+class Monitor extends Equipamento {
+    constructor(patrimonio, nome, fabricante, estado, polegadas, resolucao){
+        super(patrimonio, nome, fabricante, estado),
+        this.polegadas = polegadas,
+        this.resolucao =resolucao
+    }
+
+    mostrarDados(){
+        super.mostrarDados()
+        console.log("Polegadas: " + this.polegadas + '"')
+        console.log("Resolução: " + this.resolucao)
+    }
+}
+
+class Impressora extends Equipamento {
+    constructor(patrimonio, nome, fabricante, estado, tecnologia, colorida){
+        super(patrimonio, nome, fabricante, estado),
+        this.tecnologia = tecnologia,
+        this.colorida = colorida
+    }
+
+    mostrarDados(){
+        super.mostrarDados()
+        console.log("Tecnologia: " + this.tecnologia)
+        console.log("Colorida: " + this.colorida)
+    }
+}
+
+// Instancias
+const e1 = new Notebook(1,"Notebook Dell", "Dell", "Disponivel", 8, 512)
+const e2 = new Notebook(2,"Notebook Acer Nitro 5", "Acer", "Indisponivel", 16, 512)
+const e3 = new Monitor(3, "Monitor Samsung Essential", "Samsung", "Disponivel", 24,"1080p")
+const e4 = new Monitor(4, "Monitor Asus ROG Strix", "Samsung", "Disponivel", 24,"2K")
+const e5 = new Impressora(5, "Impressora Epson EcoTank", "Epson", "Indisponivel", "Jato de tinta", true)
+const e6 = new Impressora(6, "Impressora HP LaserJet", "HP", "Disponivel", "Laser", false)
+
+// array e percorrer
+let produtos = [e1,e2,e3,e4,e5,e6]
+
+function mostrarTudo(){
+    let contador = 1
+    for(const produto of produtos){
+    console.log(`\n----- Equipamento ${contador} -----`)
+    produto.mostrarDados()
+    contador++
+    }
+}
+
+mostrarTudo()

@@ -1,0 +1,102 @@
+class Veiculo{
+    constructor(placa, modelo, fabricante, ano, estado){
+        this.placa = placa,
+        this.modelo = modelo,
+        this.fabricante = fabricante,
+        this.ano = ano,
+        this.estado = estado
+    }
+
+    mostrarDados(){
+        console.log(`Placa: ${this.placa}`)
+        console.log(`Modelo: ${this.modelo}`)
+        console.log(`Fabricante: ${this.fabricante}`)
+        console.log(`Ano: ${this.ano}`)
+        console.log(`Estado: ${this.estado}`)
+    }
+}
+
+class Carro extends Veiculo{
+    constructor(placa, modelo, fabricante, ano, estado, quantidadePortas, tipoCombustivel, cambio){
+        super(placa, modelo, fabricante, ano, estado),
+        this.quantidadePortas = quantidadePortas,
+        this.tipoCombustivel = tipoCombustivel,
+        this.cambio = cambio
+    }
+
+    mostrarDados(){
+        console.log(`\n\n----- CARRO ${this.fabricante} ${this.modelo} -----`)        
+        super.mostrarDados()
+        console.log(`Quantidade de portas: ${this.quantidadePortas}`)
+        console.log(`Tipo de Combustivel: ${this.tipoCombustivel}`)
+        console.log(`Cambio: ${this.cambio}`)
+    }
+}
+
+class Motocicleta extends Veiculo{
+    constructor(placa, modelo, fabricante, ano, estado, cilindradas, partidaEletrica, tipoUso){
+        super(placa, modelo, fabricante, ano, estado),
+        this.cilindradas = cilindradas,
+        this.partidaEletrica = partidaEletrica,
+        this.tipoUso = tipoUso
+    }
+
+    mostrarDados(){
+        console.log(`\n\n----- MOTOCICLETA ${this.fabricante} ${this.modelo} -----`)        
+        super.mostrarDados()
+        console.log(`Cilindradas: ${this.cilindradas}`)
+        console.log(`Partida Eletrica: ${this.partidaEletrica ? "Sim" : "Não"}`)
+        console.log(`Tipo de uso: ${this.tipoUso}`)
+    }
+}
+
+class Caminhao extends Veiculo{
+    constructor(placa, modelo, fabricante, ano, estado, capacidadeCarga, quantidadeEixos, tipoCarroceria){
+        super(placa, modelo, fabricante, ano, estado),
+        this.capacidadeCarga = capacidadeCarga,
+        this.quantidadeEixos = quantidadeEixos,
+        this.tipoCarroceria = tipoCarroceria
+    }
+
+    mostrarDados(){
+        console.log(`\n\n----- CAMINHÃO ${this.fabricante} ${this.modelo} -----`)        
+        super.mostrarDados()
+        console.log(`Capacidade de carga: ${this.capacidadeCarga}`)
+        console.log(`Partida Eletrica: ${this.quantidadeEixos}`)
+        console.log(`Tipo de carroceria: ${this.tipoCarroceria}`)
+    }
+}
+
+class Onibus extends Veiculo{
+    constructor(placa, modelo, fabricante, ano, estado, quantidadePassageiros, quantidadePortas, tipoServico){
+        super(placa, modelo, fabricante, ano, estado),
+        this.quantidadePassageiros = quantidadePassageiros,
+        this.quantidadePortas = quantidadePortas,
+        this.tipoServico = tipoServico
+    }
+
+    mostrarDados(){
+        console.log(`\n\n----- ÔNIBUS ${this.fabricante} ${this.modelo} -----`)        
+        super.mostrarDados()
+        console.log(`Quantidade de passageiros: ${this.quantidadePassageiros}`)
+        console.log(`Quantidade de portas: ${this.quantidadePortas}`)
+        console.log(`Tipo de serviço: ${this.tipoServico}`)
+    }
+}
+
+
+let veiculos = [
+    new Carro("DEF4G56", "Onix", "Chevrolet", 2021, "Indisponível", 4, "Flex", "Manual"),
+    new Carro("GHI7J89", "Corolla", "Toyota", 2024, "Disponível", 4, "Híbrido", "Automático"),
+    new Carro("JKL2M34", "Mustang", "Ford", 2025, "Disponível", 2, "Gasolina", "Automático"),
+    new Motocicleta("KLM1N23", "CG 160", "Honda", 2023, "Disponível", 160, true, "Urbano"),
+    new Motocicleta("STU7V89", "Ninja 400", "Kawasaki", 2024, "Disponível", 400, true, "Esportivo"),
+    new Caminhao("WXY1Z23", "Actros", "Mercedes-Benz", 2023, "Disponível", "30 toneladas", 6, "Baú"),
+    new Caminhao("FGH7I89", "Constellation", "Volkswagen", 2021, "Disponível", "14 toneladas", 4, "Caçamba"),
+    new Onibus("JKL3N45", "O 500", "Mercedes-Benz", 2023, "Disponível", 46, 2, "Rodoviário"),
+    new Onibus("MNP6Q78", "17230 OD", "Volkswagen", 2022, "Em manutenção", 50, 3, "Urbano")
+]
+
+for(const veiculo of veiculos){
+    veiculo.mostrarDados()
+}

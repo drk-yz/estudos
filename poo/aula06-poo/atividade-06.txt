@@ -1,0 +1,114 @@
+class Equipamento {
+    #quantidade;
+    #valorUnitario;
+    #estado;
+
+    constructor(patrimonio, nome, quantidade, valorUnitario, estado){
+        this.patrimonio = patrimonio;
+        this.nome = nome;
+        this.#quantidade = quantidade;
+        this.#valorUnitario = valorUnitario;
+        this.#estado = estado
+    };
+
+    get quantidade(){
+        return this.#quantidade
+    }
+
+    set quantidade(valor){
+        if(valor <= 0 || !Number.isInteger(valor)){
+            console.log("Erro: Valor não valido\n")
+            return
+        }
+        console.log(`Equipamento ID: ${this.patrimonio}\nValor valido\nAtualizado: ${valor}\n`)
+        return this.#quantidade = valor
+    }
+
+    get valorUnitario(){
+        return this.#valorUnitario
+    }
+
+    set valorUnitario(valor){
+        if(valor <= 0){
+            console.log("Erro: Valor não valido\n")
+            return
+        }
+        console.log(`Equipamento ID: ${this.patrimonio}\nValor valido\nAtualizado: R$ ${valor.toFixed(2)}\n`)
+        return this.#valorUnitario = valor
+    }
+
+    get estado(){
+        return this.#estado
+    }
+
+    set estado(estado){
+        const estados = ["Disponivel", "Em manutenção", "Indisponivel"]
+        if(!estados.includes(estado)){
+            console.log("Erro: Estado não valido\n")
+            return
+        }
+        console.log(`Equipamento ID: ${this.patrimonio}\nEstado valido\nAtualizado: ${estado}\n`)
+        return this.#estado = estado
+    }
+
+    adicionarEstoque(quantidade){
+        if(quantidade <= 0){
+            console.log("Erro: Valor não valido\n")
+            return
+        }
+        this.quantidade = this.quantidade + quantidade
+    }
+
+    retirarEstoque(quantidade){
+        if(quantidade <= 0 || this.quantidade < quantidade){
+            console.log("Erro: Valor não valido\n")
+            return
+        }        
+        this.quantidade = this.quantidade - quantidade
+    }
+
+    calcularValorTotal(){
+        console.log(`Valor Total: ${this.quantidade * this.valorUnitario}\n`)
+        return this.#quantidade * this.#valorUnitario
+    }
+
+    mostrarDados(){
+        console.log(`Id: ${this.patrimonio}`)
+        console.log(`Nome: ${this.nome}`)
+        console.log(`Estoque: ${this.#quantidade}`)
+        console.log(`Valor Unitário: R$ ${this.#valorUnitario.toFixed(2)}`)
+        console.log(`Estado: ${this.#estado}\n`)
+
+    }
+}
+
+// criacao de isntancias
+const e1 = new Equipamento(1,"Mouse",20,10,"Disponivel")
+const e2 = new Equipamento(2,"Teclado",10,30,"Disponivel")
+const e3 = new Equipamento(3,"Notebook Dell", 5,1800,"Disponivel")
+const e4 = new Equipamento(4,"Fone de ouvido",25,60,"Disponivel")
+
+console.log("Infomações sobre equipamentos:")
+e1.mostrarDados()
+e2.mostrarDados()
+e3.mostrarDados()
+e4.mostrarDados()
+
+//Testes
+console.log("\n\nTestes:")
+e1.quantidade = 2
+e1.quantidade = -1
+e2.valorUnitario = 40
+e2.valorUnitario = 0
+e3.estado = "Em manutenção"
+e3.estado = "Quebrado"
+e4.retirarEstoque(26)
+e4.calcularValorTotal()
+
+// informações dnv
+console.log("\n\nInformações att dos equipamentos:")
+e1.mostrarDados()
+e2.mostrarDados()
+e3.mostrarDados()
+e4.mostrarDados()
+

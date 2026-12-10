@@ -1,0 +1,105 @@
+const estados = ["Disponivel","Indisponivel", "Em manutenção"]
+class Equipamento{
+    #quantidade;
+    #estado;
+    #historico;
+
+    constructor(patrimonio, nome, quantidade, estado){
+        this.patrimonio = patrimonio,
+        this.nome = nome;
+
+        // Quantidade verificacao
+        if(quantidade < 0){
+            console.log("Erro: quantidade invalida\n")
+            this.#quantidade = 0
+        }
+        else{
+            this.#quantidade = quantidade
+        };
+        if(estados.includes(estado)){
+            this.#estado = estado
+        }
+        else if(!estados.includes(estado)){
+            console.log("Estado não valido, padrão é estar disponivel\n")
+            this.#estado = "Disponivel"
+        };
+        this.#historico = []
+    }
+    
+    consultarQuantidade(){
+        console.log(`Quantidade: ${this.#quantidade}\n`)
+        return this.#quantidade
+    }
+
+    consultarEstado(){
+        console.log(`Estado: ${this.#estado}\n`)
+        return this.#estado
+    }    
+
+    retirarUnidades(quantidade){
+        if(quantidade <= 0 || quantidade > this.#quantidade){
+            console.log("Quantidade a retirar não valida\n")
+            this.#historico.push(`Retirada não valida\n`)
+        }
+        else{
+            this.#quantidade -= quantidade
+            console.log(`Retirada: ${quantidade} | Quantidade: ${this.#quantidade}\n`)
+            if(this.#quantidade === 0){
+                this.#estado = "Indisponivel"
+            }
+            this.#historico.push(`Retirada: ${quantidade}\n`)
+        }
+    }
+
+    adicionarUnidades(quantidade){
+        if(quantidade <= 0){
+            console.log("Quantidade a adicionar não valida\n")
+            this.#historico.push(`Adição não valida\n`)
+        }
+        else{
+            if(this.#quantidade === 0){
+                this.#estado = "Disponivel"
+            }     
+            this.#quantidade += quantidade
+            console.log(`Adicionada: ${quantidade} | Quantidade: ${this.#quantidade}\n`)
+            this.#historico.push(`Adicionado: ${quantidade}\n`)
+        }
+    }
+
+    alterarEstado(novoEstado){
+        if(estados.includes(novoEstado)){
+            this.#estado = novoEstado
+            console.log(`Estado novo: ${novoEstado}\n`)
+        }
+        else {
+            console.log("Estado não valido\n")
+        }
+    }
+
+    mostrarDados(){
+        console.log(`Patrimonio: ${this.patrimonio}`)
+        console.log(`Nome: ${this.nome}`)
+        console.log(`Quantidade: ${this.#quantidade}`)
+        console.log(`Estado: ${this.#estado}\n`)
+    }
+
+    mostrarHistorico(){
+        console.log("HISTORICO:")
+        for(const h of this.#historico){
+            console.log(`${h}`)
+        }
+    }
+}
+
+// testes
+const equipamento = new Equipamento(123, "Notebook Dell", 10, "Disponivel")
+const equipamento2 = new Equipamento(124, "Mouse", 30, "Disponivel")
+equipamento.retirarUnidades(1)
+equipamento.retirarUnidades(123)
+equipamento.adicionarUnidades(1)
+equipamento.adicionarUnidades(-1)
+equipamento.alterarEstado("Em manutenção")
+equipamento.alterarEstado("Quebrado")
+equipamento.mostrarDados()
+equipamento2.mostrarDados()
+equipamento.mostrarHistorico()
